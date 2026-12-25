@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks a commit that contains a secret. Turn on with: npm run hooks:install
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "gitleaks isn't installed, so this commit can't be checked for secrets."
+  echo "Install it (brew install gitleaks) and commit again."
+  exit 1
+fi
+exec gitleaks git --pre-commit --staged --redact --no-banner
